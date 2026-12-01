@@ -14,6 +14,7 @@ export type ProjectItem = {
   results: string;
   accent: string;
   link?: string;
+  image?: string;
 };
 
 export type NumberedItem = {

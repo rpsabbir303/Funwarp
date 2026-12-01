@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
@@ -32,12 +33,49 @@ function ProductPreview({
   index,
   name,
   industry,
+  image,
 }: {
   index: number;
   name: string;
   industry: string;
+  image?: string;
 }) {
   const visual = visuals[index % visuals.length];
+  const number = String(index + 1).padStart(2, "0");
+
+  if (image) {
+    return (
+      <div
+        className={`relative h-full min-h-[240px] overflow-hidden rounded-[22px] bg-gradient-to-br p-3.5 sm:min-h-[280px] sm:p-4 ${visual.shell}`}
+      >
+        <div
+          aria-hidden
+          className="absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+            backgroundSize: "18px 18px",
+          }}
+        />
+        <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full bg-white/10 blur-2xl" />
+
+        <div className="relative h-full min-h-[212px] overflow-hidden rounded-[16px] shadow-[0_18px_40px_rgba(0,0,0,0.28)] ring-1 ring-white/20 sm:min-h-[248px]">
+          <Image
+            src={image}
+            alt={`${name} product screens`}
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover object-[center_28%]"
+            priority={index === 0}
+          />
+        </div>
+
+        <span className="absolute right-4 top-4 z-10 font-mono text-xs tracking-widest text-white/75 drop-shadow">
+          {number}
+        </span>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -59,7 +97,7 @@ function ProductPreview({
           {industry}
         </span>
         <span className="font-mono text-xs tracking-widest text-white/50">
-          {String(index + 1).padStart(2, "0")}
+          {number}
         </span>
       </div>
 
@@ -127,6 +165,7 @@ export function Projects() {
                       index={i}
                       name={project.name}
                       industry={project.industry}
+                      image={project.image}
                     />
                   </div>
 

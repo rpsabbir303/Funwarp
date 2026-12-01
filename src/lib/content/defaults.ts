@@ -71,6 +71,7 @@ export const defaultContent: SiteContent = {
         tech: ["Next.js", "Node.js", "PostgreSQL"],
         results: "42% faster ops throughput",
         accent: "from-taupe/40 via-cream/15 to-transparent",
+        image: "/projects/flowdesk-screens.png",
       },
       {
         name: "Medora",

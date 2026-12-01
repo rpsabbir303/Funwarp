@@ -305,6 +305,37 @@ export function ProjectsEditor({ value, onChange }: Props<"projects">) {
                   onChange({ ...value, items });
                 }}
               />
+              <TextInput
+                label="Image URL"
+                value={item.image ?? ""}
+                onChange={(image) => {
+                  const items = [...value.items];
+                  items[i] = { ...item, image };
+                  onChange({ ...value, items });
+                }}
+              />
+              <label className="block">
+                <span className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-taupe">
+                  Upload image
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className={inputClass}
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    try {
+                      const url = await uploadImage(file);
+                      const items = [...value.items];
+                      items[i] = { ...item, image: url };
+                      onChange({ ...value, items });
+                    } catch {
+                      alert("Upload failed");
+                    }
+                  }}
+                />
+              </label>
             </CardShell>
           ))}
         </div>
