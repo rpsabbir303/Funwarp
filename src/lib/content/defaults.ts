@@ -64,14 +64,14 @@ export const defaultContent: SiteContent = {
     cardCta: "View case study",
     items: [
       {
-        name: "FlowDesk",
+        name: "Creep shorts",
         industry: "Operations",
         description:
           "Business workflow automation platform that turns messy processes into clear, trackable systems.",
         tech: ["Next.js", "Node.js", "PostgreSQL"],
         results: "42% faster ops throughput",
         accent: "from-taupe/40 via-cream/15 to-transparent",
-        image: "/projects/flowdesk-screens.png",
+        image: "/projects/creepy-shorts-screens.png",
       },
       {
         name: "Medora",
